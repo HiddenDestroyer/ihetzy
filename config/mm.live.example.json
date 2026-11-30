@@ -1,0 +1,19 @@
+{
+  "_doc": {
+    "what": "EXAMPLE of a LIVE maker process config. It places and cancels real orders. Keys as in config/mm.shadow.json.",
+    "switches": "Live needs BOTH \"executor\": \"live\" here AND --live on the command line (infra/maker-run.sh passes it). Read docs/GO-LIVE-CHECKLIST.md first.",
+    "credentials": "From the environment only (AGARA_VENUE, AGARA_PAT, AGARA_PRIVATE_KEY, AGARA_DEPOSIT_WALLET; infra/.env.example). Never in this file."
+  },
+  "profile": "v2",
+  "executor": "live",
+  "venue": "prod",
+  "logDir": "logs/mm-live",
+  "stateDir": "state/mm-live",
+  "configDir": "config",
+  "maxGb": 2,
+  "pnlEveryMs": 15000,
+  "heartbeatEveryMs": 20000,
+  "docEveryMs": 4000,
+  "killEveryMs": 250,
+  "shutdownTimeoutMs": 20000
+}

@@ -1,0 +1,44 @@
+{
+  "_doc": "EXAMPLE minimum-size LIVE taker: stale-quote at 4 shares, at most 2 USD per cycle, 3 USD at risk in total, a 6 USD loss stop on this trader's own ledger. Needs --live. Illustrative numbers: choose your own from docs/GO-LIVE-CHECKLIST.md.",
+  "executor": "live",
+  "base": "https://app.agara.xyz",
+  "logDir": "logs/trader-live",
+  "stateDir": "state/trader-live",
+  "killFile": "state/trader-live/KILL",
+  "makerMarkets": "config/markets.json",
+  "maxGb": 2,
+  "exitWhenFinished": false,
+  "shutdownTimeoutMs": 20000,
+  "strategy": {
+    "name": "stale-quote",
+    "cfg": {
+      "x": 4,
+      "maxCycleUsd": 2,
+      "maxShares": 4,
+      "stalePublishMs": 2000
+    }
+  },
+  "risk": {
+    "maxSharesPerOrder": 4,
+    "maxCycleUsd": 2,
+    "maxSymbolUsd": 3,
+    "maxTotalUsd": 3,
+    "maxActionsPerSec": 3,
+    "maxOrdersPerMin": 3,
+    "maxOrdersPerHour": 25,
+    "maxOpenOrders": 1,
+    "lossStopUsd": 6,
+    "lossBudget": true,
+    "armAfterMs": 90000,
+    "requireSync": true,
+    "knownCyclesOnly": true,
+    "haltOnFee": true,
+    "minNotionalUsd": 0.1,
+    "expectedRejects": [
+      "market_closed",
+      "market_not_active",
+      "insufficient_liquidity",
+      "order_not_fillable"
+    ]
+  }
+}

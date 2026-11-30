@@ -1,0 +1,102 @@
+{
+  "_doc": "FICTIONAL example of the maker's market list (src/mm/docs.ts acceptMarkets / parseMarketList). Every id, token id, slug and reward term here is a placeholder: replace them with real rows from the venue's public market API before running anything. Shape: config/README.md.",
+  "version": 1,
+  "markets": [
+    {
+      "condition_id": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "market_id": "00000000-0000-0000-0000-000000000001",
+      "slug": "example-binary-market",
+      "event_slug": "example-binary-market",
+      "question": "Example: will the example event happen before the end of the year?",
+      "family": "economics_binary",
+      "group_id": "example-binary-market",
+      "exclusive_group": false,
+      "yes_token_id": "1001",
+      "no_token_id": "1002",
+      "observation_at": "2099-12-31T23:59:00Z",
+      "quote_until": "2099-12-30T20:00:00Z",
+      "fair_max_age_seconds": 604800,
+      "contested_lp_flag": false,
+      "policy_conflict": false,
+      "engine": {
+        "tick_size": 1,
+        "price_scale": 100,
+        "size_scale": 100,
+        "min_price": 1,
+        "max_price": 99
+      },
+      "venue_min_order_size_micro": 1000000,
+      "lp": {
+        "pool_usdc_per_day": 1.0,
+        "max_spread": 0.04,
+        "min_shares": 10.0
+      }
+    },
+    {
+      "condition_id": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "market_id": "00000000-0000-0000-0000-000000000002",
+      "slug": "example-bucket-low",
+      "event_slug": "example-bucket-event",
+      "question": "Example bucket: will the example rate be below 2%?",
+      "family": "economics_bucket",
+      "group_id": "example-bucket-event",
+      "exclusive_group": true,
+      "yes_token_id": "2001",
+      "no_token_id": "2002",
+      "observation_at": "2099-12-15T12:00:00Z",
+      "quote_until": "2099-12-14T12:00:00Z",
+      "fair_max_age_seconds": 604800,
+      "contested_lp_flag": false,
+      "policy_conflict": false,
+      "engine": {
+        "tick_size": 1,
+        "price_scale": 100,
+        "size_scale": 100,
+        "min_price": 1,
+        "max_price": 99
+      },
+      "venue_min_order_size_micro": 1000000,
+      "lp": {
+        "pool_usdc_per_day": 1.0,
+        "max_spread": 0.04,
+        "min_shares": 10.0
+      }
+    },
+    {
+      "condition_id": "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "market_id": "00000000-0000-0000-0000-000000000003",
+      "slug": "example-bucket-high",
+      "event_slug": "example-bucket-event",
+      "question": "Example bucket: will the example rate be 2% or above?",
+      "family": "economics_bucket",
+      "group_id": "example-bucket-event",
+      "exclusive_group": true,
+      "yes_token_id": "2003",
+      "no_token_id": "2004",
+      "observation_at": "2099-12-15T12:00:00Z",
+      "quote_until": "2099-12-14T12:00:00Z",
+      "fair_max_age_seconds": 604800,
+      "contested_lp_flag": false,
+      "policy_conflict": false,
+      "engine": {
+        "tick_size": 1,
+        "price_scale": 100,
+        "size_scale": 100,
+        "min_price": 1,
+        "max_price": 99
+      },
+      "venue_min_order_size_micro": 1000000
+    }
+  ],
+  "series": [
+    {
+      "event_slug": "btc-updown-5m",
+      "pyth_symbol": "Crypto.BTC/USD",
+      "family": "crypto_updown",
+      "cycle_seconds": [
+        300
+      ],
+      "lp_rewarded": false
+    }
+  ]
+}

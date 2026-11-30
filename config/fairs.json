@@ -1,0 +1,42 @@
+{
+  "_doc": "FICTIONAL example of reviewed fair values (src/strategy/fairs.ts, src/mm/docs.ts acceptFairs). Keys are the condition ids of config/markets.json. A reviewed row is good for at most 7 days after its asOf. The numbers are placeholders, not forecasts.",
+  "version": 1,
+  "exclusive_group_sums": {
+    "example-bucket-event": 1
+  },
+  "fairs": {
+    "0x0000000000000000000000000000000000000000000000000000000000000001": {
+      "event_slug": "example-binary-market",
+      "probability": 0.3,
+      "asOf": "2099-12-01T00:00:00Z",
+      "validUntil": "2099-12-07T00:00:00Z",
+      "refreshPolicy": "reviewed",
+      "effective_deadline": "2099-12-07T00:00:00Z",
+      "rationale": "Placeholder fair for the example binary market.",
+      "sourceUrls": [],
+      "provenance": "example"
+    },
+    "0x0000000000000000000000000000000000000000000000000000000000000002": {
+      "event_slug": "example-bucket-event",
+      "probability": 0.6,
+      "asOf": "2099-12-01T00:00:00Z",
+      "validUntil": "2099-12-07T00:00:00Z",
+      "refreshPolicy": "reviewed",
+      "effective_deadline": "2099-12-07T00:00:00Z",
+      "rationale": "Placeholder fair; the bucket fairs of one event sum to 1.",
+      "sourceUrls": [],
+      "provenance": "example"
+    },
+    "0x0000000000000000000000000000000000000000000000000000000000000003": {
+      "event_slug": "example-bucket-event",
+      "probability": 0.4,
+      "asOf": "2099-12-01T00:00:00Z",
+      "validUntil": "2099-12-07T00:00:00Z",
+      "refreshPolicy": "reviewed",
+      "effective_deadline": "2099-12-07T00:00:00Z",
+      "rationale": "Placeholder fair; the bucket fairs of one event sum to 1.",
+      "sourceUrls": [],
+      "provenance": "example"
+    }
+  }
+}

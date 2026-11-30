@@ -1,0 +1,67 @@
+{
+  "_doc": {
+    "what": "EXAMPLE config of the cycle maker (src/cyc/run.ts): small two-sided quotes on rolling Up/Down cycles. A separate process from the event-log maker. executor none: it only reads and logs what it would quote.",
+    "switches": "Live needs BOTH \"executor\": \"live\" AND --live on the command line; without --live it only reads and logs what it would quote.",
+    "rule": "Every stock and commodity series except excludeSeries; crypto only at cryptoCycleSeconds. A market where others rest foreignShares on both sides is left alone.",
+    "size": "3 levels a side, 4 cents apart, 3 shares each, never more than sideUsd a side. All numbers here are illustrative defaults.",
+    "limits": "cycleSideCap: each token of a cycle may cost at most this many USD, held plus resting (0 or absent: stop the cycle at its first fill). dayLossStop: cycles stop for the rest of the UTC day when the day's estimated result reaches minus this. openCostCap: no quoting while open cycle positions can still lose this much. maxMarkets and restingCap bound how many cycles are quoted and the USD resting on their dearer sides. The code refuses a config above its built-in ceilings (src/cyc/run.ts loadCfg). Illustrative values.",
+    "state": "CYC_STATE_DIR overrides stateDir."
+  },
+  "executor": "none",
+  "venue": "prod",
+  "stateDir": "state/cyc",
+  "rule": {
+    "cryptoCycleSeconds": [
+      3600
+    ],
+    "excludeSeries": [
+      "example-excluded-series"
+    ]
+  },
+  "quote": {
+    "levels": 3,
+    "stepTicks": 4,
+    "shares": 3,
+    "sideUsd": 6,
+    "minHalfTicks": 4,
+    "kHalf": 3.5,
+    "maxHalfTicks": 12,
+    "minSafeTicks": 2,
+    "kSafe": 2,
+    "minTick": 4,
+    "maxTick": 96,
+    "minNotional": 0.1,
+    "pinTails": true
+  },
+  "sigPrior": {
+    "default": 0.0003,
+    "Crypto.": 0.00025,
+    "Crypto.BTC": 0.0002
+  },
+  "sigBlendSeconds": 1200,
+  "sigFloor": 0.5,
+  "startDelayMs": 2000,
+  "cutoffMs": 60000,
+  "stalePxMs": 5000,
+  "gtdSeconds": 150,
+  "renewSeconds": 60,
+  "requoteMs": 5000,
+  "tickMs": 200,
+  "batchMs": 1500,
+  "batchMax": 20,
+  "cancelMs": 120,
+  "readMs": 200,
+  "discoveryMs": 15000,
+  "accountMs": 3000,
+  "bookMs": 15000,
+  "foreignShares": 20,
+  "foreignHoldMs": 60000,
+  "heartbeatMs": 60000,
+  "limits": {
+    "dayLossStop": 10,
+    "openCostCap": 10,
+    "maxMarkets": 8,
+    "restingCap": 30,
+    "cycleSideCap": 5
+  }
+}

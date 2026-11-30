@@ -1,0 +1,29 @@
+{
+  "_doc": {
+    "what": "The maker on the state-machine core (src/mm/run.ts) in SHADOW: executor none sends nothing. Run: node src/mm/run.ts --config config/mm.shadow.json [--minutes N].",
+    "profile": "Which maker: v2 = src/mm/quoters/v2.ts V2_PROFILE (quoters, fair model, extra documents).",
+    "executor": "none = shadow (nothing is sent; the account's resting orders are adopted, so the plan is the difference to what already rests; needs AGARA_PAT and AGARA_DEPOSIT_WALLET, never the signing key) | paper = simulated venue against the live public book, no credentials (config/mm.paper.json) | live = real orders, ALSO needs --live on the command line (config/mm.live.example.json).",
+    "venue": "prod | sandbox. Must equal AGARA_VENUE in the environment (shadow, live).",
+    "logDir": "Event log (YYYY-MM-DD/HH.jsonl.gz). MM_LOG_DIR overrides it.",
+    "stateDir": "Lock (mm.lock), kill file (KILL), heartbeat.json, the P&L baseline and ledger of THIS process. MM_STATE_DIR overrides it.",
+    "configDir": "Where maker.json, fairs.json, markets.json (+ the profile's documents) are read and watched. MM_CONFIG_DIR overrides it.",
+    "maxGb": "Total size cap of the event log; oldest hours are deleted first.",
+    "pnlEveryMs": "Realized-P&L checkpoint period.",
+    "heartbeatEveryMs": "heartbeat.json + systemd watchdog ping period.",
+    "docEveryMs": "How often the config documents are checked for changes.",
+    "killEveryMs": "How often the kill file is checked.",
+    "shutdownTimeoutMs": "Shutdown: longest wait for placements still in flight before the confirmation starts."
+  },
+  "profile": "v2",
+  "executor": "none",
+  "venue": "prod",
+  "logDir": "logs/mm-shadow",
+  "stateDir": "state/mm-shadow",
+  "configDir": "config",
+  "maxGb": 2,
+  "pnlEveryMs": 15000,
+  "heartbeatEveryMs": 20000,
+  "docEveryMs": 4000,
+  "killEveryMs": 250,
+  "shutdownTimeoutMs": 20000
+}

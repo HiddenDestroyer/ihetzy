@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/r-nikhil/agara-trading-harness/security/advisories/new
+    about: Never post security problems or secrets in a public issue.

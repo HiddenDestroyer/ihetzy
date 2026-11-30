@@ -1,0 +1,46 @@
+{
+  "_doc": "FIRST LIVE STEP: place-and-cancel. ONE fill-and-kill BUY of 20 shares at 1 cent on an Up token whose best ask is at least 26 cents, so it cannot fill; the venue's kill is the cancel; the trader then exits. Proves credentials, signing, the account stream and the journal without risk. Needs --live. Worst case if it somehow filled: 20 x 0.01 = 0.20 USD (the venue's minimum order is 0.10 USD). armAfterMs: the account stream must be up and re-synced for 90 seconds first. Illustrative values.",
+  "executor": "live",
+  "base": "https://app.agara.xyz",
+  "logDir": "logs/trader-place-cancel",
+  "stateDir": "state/trader-live",
+  "killFile": "state/trader-live/KILL",
+  "makerMarkets": "config/markets.json",
+  "maxGb": 1,
+  "exitWhenFinished": true,
+  "shutdownTimeoutMs": 20000,
+  "strategy": {
+    "name": "place-cancel",
+    "cfg": {
+      "mode": "fak",
+      "price": 1,
+      "size": 20,
+      "minGapCents": 25,
+      "minSecondsLeft": 90,
+      "side": "up"
+    }
+  },
+  "risk": {
+    "maxSharesPerOrder": 20,
+    "maxCycleUsd": 0.2,
+    "maxSymbolUsd": 0.2,
+    "maxTotalUsd": 0.2,
+    "maxActionsPerSec": 1,
+    "maxOrdersPerMin": 1,
+    "maxOrdersPerHour": 1,
+    "maxOpenOrders": 1,
+    "lossStopUsd": 1,
+    "lossBudget": true,
+    "armAfterMs": 90000,
+    "requireSync": true,
+    "knownCyclesOnly": true,
+    "haltOnFee": true,
+    "minNotionalUsd": 0.1,
+    "expectedRejects": [
+      "market_closed",
+      "market_not_active",
+      "insufficient_liquidity",
+      "order_not_fillable"
+    ]
+  }
+}

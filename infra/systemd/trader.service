@@ -1,0 +1,62 @@
+# EXAMPLE unit: the taker trader (src/core/trader.ts). Read infra/README.md and replace every placeholder
+# (/opt/agara-harness/trader, <service user>) before using it. With a paper or shadow config nothing is sent.
+[Unit]
+Description=Agara taker trader (src/core/trader.ts)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<service user>
+Group=<service user>
+WorkingDirectory=/opt/agara-harness/trader/app
+# Exchange credentials: a root-owned file (mode 0600) outside the repo, read by systemd before it drops privileges.
+# The trader reads the values only when the executor is "live" (config "executor": "live" AND --live) and scrubs them
+# from every log line.
+EnvironmentFile=/etc/agara-harness/trader.env
+Environment=NODE_ENV=production TRADER_LOG_DIR=/opt/agara-harness/trader/data TRADER_STATE_DIR=/opt/agara-harness/trader/state
+ExecStartPre=+/usr/bin/install -d -o <service user> -g <service user> -m 0700 /opt/agara-harness/trader/data /opt/agara-harness/trader/state
+# A live run needs --live here as well as "executor": "live" in the config. Start with a paper config.
+ExecStart=/usr/bin/node src/core/trader.ts --config config/trader.json
+# SIGTERM: stop placing, cancel only our own resting orders, confirm, exit (0 ok, 3 latched halt, 4 unconfirmed).
+KillSignal=SIGTERM
+KillMode=mixed
+TimeoutStopSec=60
+# A crash or a halt is looked at by a person before anything restarts.
+Restart=no
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=agara-harness-trader
+
+# Low priority and a small ceiling, so a maker on the same host wins every contention.
+CPUQuota=25%
+CPUWeight=10
+Nice=15
+IOSchedulingClass=idle
+MemoryHigh=300M
+MemoryMax=450M
+TasksMax=64
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/agara-harness/trader/data /opt/agara-harness/trader/state
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

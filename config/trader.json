@@ -1,0 +1,49 @@
+{
+  "_doc": "Taker (src/core/trader.ts) with the PAPER executor: simulated fills against the live public book, nothing is sent, no credentials. Money in USD, prices in cents, times in ms. Paths are relative to the working directory; TRADER_LOG_DIR / TRADER_STATE_DIR override logDir / stateDir. Illustrative limits.",
+  "executor": "paper",
+  "base": "https://app.agara.xyz",
+  "logDir": "logs/trader-paper",
+  "stateDir": "state/trader-paper",
+  "killFile": "state/trader-paper/KILL",
+  "makerMarkets": "config/markets.json",
+  "maxGb": 2,
+  "exitWhenFinished": false,
+  "shutdownTimeoutMs": 20000,
+  "strategy": {
+    "name": "stale-quote",
+    "cfg": {
+      "x": 3,
+      "maxCycleUsd": 3,
+      "maxShares": 8,
+      "stalePublishMs": 2000
+    }
+  },
+  "risk": {
+    "maxSharesPerOrder": 8,
+    "maxCycleUsd": 3,
+    "maxSymbolUsd": 6,
+    "maxTotalUsd": 12,
+    "maxActionsPerSec": 3,
+    "maxOrdersPerMin": 8,
+    "maxOrdersPerHour": 80,
+    "maxOpenOrders": 1,
+    "lossStopUsd": 8,
+    "lossBudget": true,
+    "armAfterMs": 15000,
+    "requireSync": true,
+    "knownCyclesOnly": true,
+    "haltOnFee": true,
+    "minNotionalUsd": 0.1,
+    "expectedRejects": [
+      "market_closed",
+      "market_not_active",
+      "insufficient_liquidity"
+    ]
+  },
+  "paper": {
+    "latencyMs": 25,
+    "jitterMs": 5,
+    "seed": 7,
+    "consume": "change"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "_doc": "Offline walkthrough, part 2 (docs/QUICKSTART.md): a REGISTERED strategy (close-fav, src/sm/strategy/close-fav.ts) run in shadow over the synthetic market, so the stock tools work unchanged: replay with src/core/machines/trader.ts and score with src/sim/score.ts. Price band widened to 90-98 cents so the synthetic maker's offers fall inside it.",
+  "executor": "none",
+  "strategy": {
+    "name": "close-fav",
+    "cfg": {
+      "minPx": 90,
+      "maxPx": 98,
+      "maxLeftS": 15,
+      "maxShares": 4
+    }
+  },
+  "risk": {
+    "maxCycleUsd": 10,
+    "maxSymbolUsd": 1000,
+    "maxTotalUsd": 1000,
+    "maxSharesPerOrder": 10,
+    "minNotionalUsd": 0.1
+  },
+  "sim": {
+    "latencyMs": 30,
+    "jitterMs": 0,
+    "seed": 1,
+    "consume": "change"
+  }
+}

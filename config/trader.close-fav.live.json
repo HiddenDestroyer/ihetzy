@@ -1,0 +1,54 @@
+{
+  "_doc": "EXAMPLE close-fav LIVE twin of config/trader.close-fav.paper.json (same strategy and limits). Needs --live. Illustrative numbers; this file is not a recommendation.",
+  "executor": "live",
+  "base": "https://app.agara.xyz",
+  "logDir": "logs/trader-close-fav-live",
+  "stateDir": "state/trader-close-fav-live",
+  "killFile": "state/trader-close-fav-live/KILL",
+  "makerMarkets": "config/markets.json",
+  "maxGb": 2,
+  "exitWhenFinished": false,
+  "shutdownTimeoutMs": 20000,
+  "strategies": [
+    {
+      "name": "close-fav",
+      "cfg": {
+        "minLeftS": 3,
+        "maxLeftS": 20,
+        "minPx": 95,
+        "maxPx": 97,
+        "zMin": 0,
+        "maxShares": 4,
+        "maxAttempts": 1,
+        "gapMs": 1500
+      }
+    }
+  ],
+  "risk": {
+    "cryptoOnly": true,
+    "maxSharesPerOrder": 4,
+    "maxCycleUsd": 4,
+    "maxSymbolUsd": 8,
+    "maxTotalUsd": 16,
+    "maxActionsPerSec": 6,
+    "maxOrdersPerMin": 16,
+    "maxOrdersPerHour": 120,
+    "maxOpenOrders": 3,
+    "lossStopUsd": 16,
+    "lossBudget": true,
+    "lossBudgetProfit": false,
+    "ddHaltUsd": 3,
+    "maxLosingCycles": 1,
+    "armAfterMs": 90000,
+    "requireSync": true,
+    "knownCyclesOnly": true,
+    "haltOnFee": true,
+    "minNotionalUsd": 0.1,
+    "expectedRejects": [
+      "market_closed",
+      "market_not_active",
+      "insufficient_liquidity",
+      "order_not_fillable"
+    ]
+  }
+}

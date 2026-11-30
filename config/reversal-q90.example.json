@@ -1,0 +1,32 @@
+{
+  "_doc": "ILLUSTRATIVE threshold table for the reversal strategy (src/sm/strategy/reversal.ts, parseQ90Table): per UTC day and coin, the 90th percentile of the absolute 5-minute log move over a trailing window. The values are round placeholders, not measurements; build your own table from public 1-minute klines before using the strategy.",
+  "rows": [
+    {
+      "day": "2026-12-01",
+      "coin": "BTC",
+      "q90": 0.002,
+      "windowStart": "2026-11-01T00:00:00Z",
+      "windowEnd": "2026-12-01T00:00:00Z",
+      "n": 8640,
+      "computedAt": "2026-12-01T00:00:00Z"
+    },
+    {
+      "day": "2026-12-01",
+      "coin": "ETH",
+      "q90": 0.0025,
+      "windowStart": "2026-11-01T00:00:00Z",
+      "windowEnd": "2026-12-01T00:00:00Z",
+      "n": 8640,
+      "computedAt": "2026-12-01T00:00:00Z"
+    },
+    {
+      "day": "2026-12-01",
+      "coin": "SOL",
+      "q90": 0.003,
+      "windowStart": "2026-11-01T00:00:00Z",
+      "windowEnd": "2026-12-01T00:00:00Z",
+      "n": 8640,
+      "computedAt": "2026-12-01T00:00:00Z"
+    }
+  ]
+}

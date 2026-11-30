@@ -1,0 +1,52 @@
+# EXAMPLE unit: raw public event capture (src/core/capture.ts): books, trades, prices; every message in and out.
+# No credentials, no orders. Read infra/README.md and replace every placeholder before using it.
+[Unit]
+Description=Agara raw event capture (public data only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<service user>
+Group=<service user>
+WorkingDirectory=/opt/agara-harness/capture/app
+# CAPTURE_MAX_GB keeps a rolling window on the host; copy the files elsewhere if you want to keep them. The machine
+# output is off: replay can regenerate it from the log at any time.
+Environment=NODE_ENV=production CAPTURE_DIR=/opt/agara-harness/capture/data CAPTURE_MAX_GB=4 CAPTURE_MACHINE_OUT=off
+ExecStart=/usr/bin/node src/core/capture.ts
+KillSignal=SIGTERM
+TimeoutStopSec=10
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=agara-harness-capture
+
+CPUQuota=60%
+CPUWeight=40
+Nice=5
+MemoryHigh=300M
+MemoryMax=450M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/agara-harness/capture/data
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

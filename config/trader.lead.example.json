@@ -1,0 +1,54 @@
+{
+  "_doc": "EXAMPLE of the lead strategies (src/sm/strategy/btc-lead.ts): btc-lead and eth-lead with their default sources. Illustrative sizes. Needs --live for executor live.",
+  "executor": "live",
+  "base": "https://app.agara.xyz",
+  "logDir": "logs/trader-lead",
+  "stateDir": "state/trader-live",
+  "killFile": "state/trader-live/KILL",
+  "makerMarkets": "config/markets.json",
+  "maxGb": 2,
+  "exitWhenFinished": false,
+  "shutdownTimeoutMs": 20000,
+  "strategies": [
+    {
+      "name": "btc-lead",
+      "cfg": {
+        "hurdleC": 4,
+        "maxShares": 4,
+        "minShares": 2
+      }
+    },
+    {
+      "name": "eth-lead",
+      "cfg": {
+        "hurdleC": 4,
+        "maxShares": 4,
+        "minShares": 2
+      }
+    }
+  ],
+  "risk": {
+    "cryptoOnly": true,
+    "maxSharesPerOrder": 4,
+    "maxCycleUsd": 4,
+    "maxSymbolUsd": 8,
+    "maxTotalUsd": 16,
+    "maxActionsPerSec": 3,
+    "maxOrdersPerMin": 16,
+    "maxOrdersPerHour": 120,
+    "maxOpenOrders": 3,
+    "lossStopUsd": 16,
+    "lossBudget": true,
+    "armAfterMs": 90000,
+    "requireSync": true,
+    "knownCyclesOnly": true,
+    "haltOnFee": true,
+    "minNotionalUsd": 0.1,
+    "expectedRejects": [
+      "market_closed",
+      "market_not_active",
+      "insufficient_liquidity",
+      "order_not_fillable"
+    ]
+  }
+}

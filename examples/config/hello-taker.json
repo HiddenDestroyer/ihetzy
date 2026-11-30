@@ -1,0 +1,31 @@
+{
+  "_doc": "Example config for the offline walkthrough (docs/QUICKSTART.md). Same shape as a trader config (config/trader.json): strategy {name, cfg} and risk. Prices in cents, money in USD, times in ms. executor none = actions are only logged (a shadow run); nothing is ever sent.",
+  "executor": "none",
+  "strategy": {
+    "name": "hello-taker",
+    "cfg": {
+      "minLeftS": 5,
+      "maxLeftS": 30,
+      "minPx": 85,
+      "maxPx": 95,
+      "maxShares": 5,
+      "maxAttempts": 1
+    }
+  },
+  "risk": {
+    "maxCycleUsd": 10,
+    "maxSymbolUsd": 1000,
+    "maxTotalUsd": 1000,
+    "maxSharesPerOrder": 10,
+    "maxActionsPerSec": 5,
+    "minNotionalUsd": 0.1
+  },
+  "sim": {
+    "latencyMs": 30,
+    "jitterMs": 10,
+    "seed": 1,
+    "consume": "episode",
+    "takerDelayMs": 0,
+    "feeCentsPerShare": 0
+  }
+}

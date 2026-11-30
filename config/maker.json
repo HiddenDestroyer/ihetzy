@@ -1,0 +1,40 @@
+{
+  "_doc": "Example engine and risk parameters of the maker (src/mm/docs.ts acceptMaker; keys explained in config/README.md). Money in USD, prices in ticks (1 tick = 1 cent), times in ms. Deliberately small, illustrative values for a paper or first shadow run; size your own from your account and risk tolerance. The ladder is off (ladderLevels 0).",
+  "refreshMs": 2500,
+  "resyncMs": 45000,
+  "discoveryMs": 90000,
+  "heartbeatMs": 20000,
+  "quoteCutoffMs": 90000,
+  "portfolioBuyMultiple": 4,
+  "fillCooldown": {
+    "marketUsd": 2,
+    "allUsd": 20,
+    "windowMs": 45000,
+    "marketMs": 45000,
+    "allMs": 90000
+  },
+  "quote": {
+    "targetShare": 0.5,
+    "relaxTicks": 2,
+    "minPairMaxThroughTicks": 2,
+    "maxShares": 25,
+    "marketCap": 10,
+    "marketCapNoLp": 5,
+    "staleCap": 4,
+    "heldCap": 10,
+    "fallbackShares": 15,
+    "fallbackHalfWidth": 3,
+    "cashBuffer": 10,
+    "ladderLevels": 0,
+    "ladderStepTicks": 1,
+    "ladderShares": 15,
+    "ladderCap": 0,
+    "ladderBuyMultiple": 0
+  },
+  "limits": {
+    "totalHeldCap": 30,
+    "realizedStop": 20,
+    "markSoft": 10,
+    "groupCap": 20
+  }
+}

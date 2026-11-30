@@ -1,0 +1,39 @@
+{
+  "name": "agara-trading-harness",
+  "version": "0.1.0",
+  "description": "Event-log and state-machine harness for building maker and taker bots on the Agara prediction-market venue: record, replay, simulate, paper, shadow and live trading.",
+  "private": true,
+  "license": "MIT",
+  "author": "Nikhil R (https://rnikhil.com)",
+  "homepage": "https://github.com/r-nikhil/agara-trading-harness#readme",
+  "repository": "github:r-nikhil/agara-trading-harness",
+  "bugs": "https://github.com/r-nikhil/agara-trading-harness/issues",
+  "keywords": [
+    "agara",
+    "prediction-markets",
+    "trading",
+    "market-making",
+    "event-sourcing",
+    "backtesting",
+    "state-machine"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=120000 \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "preflight": "bash scripts/preflight.sh",
+    "replay": "node src/core/replay.ts",
+    "dashboard": "node src/dashboard/serve.ts",
+    "tour": "bash examples/walkthrough.sh"
+  },
+  "dependencies": {
+    "viem": "2.57.12"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^5.9.3"
+  }
+}

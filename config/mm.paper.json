@@ -1,0 +1,22 @@
+{
+  "_doc": {
+    "what": "The maker with the PAPER executor: real public market data, a simulated venue inside the process (fill model in src/mm/exec.ts), no credentials, nothing is sent. Keys as in config/mm.shadow.json.",
+    "paper": "cash = starting USD of the paper account; latencyMs = one-way delay of the simulated venue (placement reply, cancel, fills)."
+  },
+  "profile": "v2",
+  "executor": "paper",
+  "venue": "prod",
+  "logDir": "logs/mm-paper",
+  "stateDir": "state/mm-paper",
+  "configDir": "config",
+  "maxGb": 2,
+  "pnlEveryMs": 15000,
+  "heartbeatEveryMs": 20000,
+  "docEveryMs": 4000,
+  "killEveryMs": 250,
+  "shutdownTimeoutMs": 20000,
+  "paper": {
+    "cash": 100,
+    "latencyMs": 40
+  }
+}

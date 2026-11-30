@@ -1,0 +1,54 @@
+{
+  "_doc": "EXAMPLE of two strategies in one machine (strategies in priority order; every risk cap is shared): stale-quote first, then momentum. maxOpenOrders 1 keeps one order in flight across both. Fills split by tag prefix: node src/sim/score.ts <log dir>. Illustrative numbers.",
+  "executor": "live",
+  "base": "https://app.agara.xyz",
+  "logDir": "logs/trader-multi",
+  "stateDir": "state/trader-live",
+  "killFile": "state/trader-live/KILL",
+  "makerMarkets": "config/markets.json",
+  "maxGb": 2,
+  "exitWhenFinished": false,
+  "shutdownTimeoutMs": 20000,
+  "strategies": [
+    {
+      "name": "stale-quote",
+      "cfg": {
+        "x": 4,
+        "maxCycleUsd": 4,
+        "maxShares": 4,
+        "stalePublishMs": 2000
+      }
+    },
+    {
+      "name": "momentum",
+      "cfg": {
+        "maxShares": 4,
+        "maxOrderUsd": 2
+      }
+    }
+  ],
+  "risk": {
+    "cryptoOnly": true,
+    "maxSharesPerOrder": 4,
+    "maxCycleUsd": 6,
+    "maxSymbolUsd": 16,
+    "maxTotalUsd": 32,
+    "maxActionsPerSec": 3,
+    "maxOrdersPerMin": 24,
+    "maxOrdersPerHour": 400,
+    "maxOpenOrders": 1,
+    "lossStopUsd": 16,
+    "lossBudget": true,
+    "armAfterMs": 90000,
+    "requireSync": true,
+    "knownCyclesOnly": true,
+    "haltOnFee": true,
+    "minNotionalUsd": 0.1,
+    "expectedRejects": [
+      "market_closed",
+      "market_not_active",
+      "insufficient_liquidity",
+      "order_not_fillable"
+    ]
+  }
+}

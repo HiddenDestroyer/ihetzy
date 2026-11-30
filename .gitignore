@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# secrets: never commit values (names only in .env.example and infra/.env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# runtime output: state, logs, recordings, simulator output
+state/
+logs/
+/data/
+/capture/
+sim-out/
+*.jsonl
+*.jsonl.gz
+*.log
+!test/**/fixtures/*.jsonl
+
+# bulky or binary data
+*.pkl
+*.parquet
+*.db
+*.sqlite
+*.zst
+*.tar
+*.tar.gz
+
+# build and OS leftovers
+dist/
+.DS_Store

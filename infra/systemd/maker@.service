@@ -1,0 +1,74 @@
+# EXAMPLE unit: a supervised LIVE maker (src/mm/run.ts), one instance per state directory (%i). Read infra/README.md
+# before using it, and replace every placeholder (/opt/agara-harness/%i, <service user>) with your own values.
+# Started at boot while enabled, restarted after a crash. Stop it with `systemctl stop` (a confirmed stop) and look at
+# the logs before starting it again.
+#
+# Layout: /opt/agara-harness/%i/app (code, owned by root, read-only for the service), /opt/agara-harness/%i/config
+# (maker / fairs / markets documents), /opt/agara-harness/%i/live/{state,data,logs}. Each start gets a fresh event-log
+# directory live/data/<UTC stamp> from infra/maker-run.sh, which also refuses while live/state/KILL exists or the
+# loss-stop latch is open.
+[Unit]
+Description=Agara maker on the state-machine core, LIVE (%i)
+After=network-online.target time-sync.target
+Wants=network-online.target
+# Crash-loop bound: at most 4 starts (the first one included) in 15 minutes, then the unit stays failed. Every start
+# begins with an account-wide cancel-all and a placement wave, so a broken build must not hammer the venue.
+# `systemctl reset-failed` clears the counter after you have looked at why it failed.
+StartLimitIntervalSec=900
+StartLimitBurst=4
+
+[Service]
+Type=simple
+User=<service user>
+Group=<service user>
+WorkingDirectory=/opt/agara-harness/%i/app
+# Exchange credentials WITH the signing key: a root-owned file (mode 0600) outside the repo, read by systemd before it
+# drops privileges. Never commit it, never let a script print it. Names: infra/.env.example.
+EnvironmentFile=/etc/agara-harness/%i.env
+Environment=NODE_ENV=production
+# The paths are arguments (state dir, data root, config dir, config): maker-run.sh exports them after the
+# EnvironmentFile was loaded, so nothing in that file can move the lock, KILL file or loss ledger.
+ExecStart=/bin/bash /opt/agara-harness/%i/app/infra/maker-run.sh /opt/agara-harness/%i/live/state /opt/agara-harness/%i/live/data /opt/agara-harness/%i/config config/mm.live.example.json
+StandardOutput=append:/opt/agara-harness/%i/live/logs/maker.jsonl
+StandardError=append:/opt/agara-harness/%i/live/logs/maker.jsonl
+
+# Exit codes (src/mm/run.ts; 2 also from maker-run.sh):
+#   0  clean, confirmed flat (SIGTERM / SIGINT from outside systemd): not restarted
+#   1  crash, a signal, OOM kill, watchdog timeout: restarted after 15 s; the new start cancels everything first
+#   2  refused: config, switches, credentials, lock held, KILL file, loss-stop latch: NOT restarted
+#   3  loss stop, or the P&L book refused to open (latch, identity, a corrupt local ledger or baseline file):
+#      NOT restarted (the latch and the files need a person)
+#   5  the P&L book could not be opened for a temporary reason (remote checkpoint unreadable or stale, pending
+#      operations): NOT restarted either, to be conservative
+#   4  shutdown not confirmed: restarted. systemd never restarts a unit it was asked to stop, so a 4 reaches this rule
+#      only after a stop nobody asked systemd for (watchdog timeout, a stray SIGTERM). Orders may then rest unmanaged;
+#      the restart's boot cancel-all is the only automatic way to pull them. Bounded above.
+Restart=on-failure
+RestartSec=15
+RestartPreventExitStatus=2 3 5
+# A hung main loop: src/mm/run.ts pings WATCHDOG=1 every 15 s through systemd-notify (needs NotifyAccess=all). A missed
+# 120 s window sends SIGTERM (the confirmed-stop path), SIGKILL after TimeoutStopSec, then the restart above.
+WatchdogSec=120
+WatchdogSignal=SIGTERM
+NotifyAccess=all
+# SIGTERM: stop placing, cancel everything, wait out the REST lag, two empty reads, exit. Mixed: the main process gets
+# SIGTERM alone; anything left gets SIGKILL after the timeout.
+KillSignal=SIGTERM
+KillMode=mixed
+TimeoutStopSec=180
+
+# Resources and sandbox: the maker should win CPU contention on a shared host.
+CPUWeight=100
+Nice=0
+MemoryHigh=500M
+MemoryMax=600M
+TasksMax=64
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/agara-harness/%i/live/data /opt/agara-harness/%i/live/state /opt/agara-harness/%i/live/logs
+PrivateTmp=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
